@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invoice Template (White-Label)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --page:#d9d3d3;
+      --page2:#cdc6c6;
+      --paper:#ffffff;
+      --ink:#141414;
+      --muted:#3a3a3a;
+      --line:rgba(20,20,20,.16);
+      --line2:rgba(20,20,20,.10);
+      --shadow: 0 18px 60px rgba(0,0,0,.14);
+      --r:18px;
+
+      --serif: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+      --sans:  "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      --accent:#ffffff;
+      --btn:#141414;
+      --btnText:#ffffff;
+      --chip:#f2f2f2;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(1100px 520px at 20% 5%, rgba(255,255,255,.25), transparent 55%),
+        radial-gradient(900px 520px at 90% 20%, rgba(255,255,255,.18), transparent 55%),
+        var(--page);
+      color:var(--ink);
+    }
+    .wrap{max-width:1100px;margin:28px auto;padding:0 16px}
+
+    .top{
+      display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+      margin-bottom:16px;
+      padding:18px 18px 16px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, var(--page2), rgba(255,255,255,.22));
+      border:1px solid rgba(255,255,255,.35);
+      box-shadow: var(--shadow);
+    }
+    .brand{display:flex; flex-direction:column; gap:8px}
+    .brandHeader{display:flex; align-items:flex-start; gap:14px; flex-wrap:wrap;}
+    .brandLogo{
+      width:44px;height:44px;border-radius:12px;
+      border:1px solid rgba(20,20,20,.12);
+      background:#fff;
+      display:none;
+      overflow:hidden;
+    }
+    .brandLogo img{width:100%;height:100%;object-fit:contain}
+    .brand .name{
+      font-family: var(--serif);
+      font-size:52px;
+      letter-spacing:3px;
+      font-weight:800;
+      text-transform:uppercase;
+      color:var(--accent);
+      line-height:1.0;
+    }
+    .brand .sub{
+      color:var(--ink);
+      font-size:14px;
+      font-style:italic;
+      font-weight:700;
+    }
+    .badgeRow{display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+    .badge{
+      padding:10px 12px; border-radius:999px;
+      background: rgba(255,255,255,.55);
+      border:1px solid rgba(20,20,20,.10);
+      color:var(--ink);
+      font-weight:800;
+      font-size:12px;
+      white-space:nowrap;
+      height:fit-content;
+    }
+    .langSwitch{
+      padding:10px 12px; border-radius:999px;
+      background: rgba(255,255,255,.65);
+      border:1px solid rgba(20,20,20,.14);
+      color:var(--ink);
+      font-weight:900;
+      font-size:12px;
+      cursor:pointer;
+      user-select:none;
+    }
+    .langSwitch:active{transform: translateY(1px)}
+
+    .grid{display:grid;grid-template-columns: 1fr;gap:14px;}
+    @media(min-width:980px){ .grid{grid-template-columns: 460px 1fr;} }
+
+    .card{
+      background: var(--paper);
+      border:1px solid var(--line);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .hd{
+      padding:14px 16px;
+      border-bottom:1px solid var(--line2);
+      background: rgba(0,0,0,.03);
+    }
+    .card .hd h3{
+      margin:0;
+      font-size:12px;
+      letter-spacing:.8px;
+      text-transform:uppercase;
+      color:var(--ink);
+    }
+    .card .bd{padding:14px 16px}
+
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+    input, textarea, select{
+      width:100%;
+      padding:10px 11px;
+      border-radius:12px;
+      border:1px solid rgba(20,20,20,.18);
+      background: rgba(255,255,255,.75);
+      color:var(--ink);
+      outline:none;
+    }
+    input:focus, textarea:focus, select:focus{
+      border-color: rgba(20,20,20,.35);
+      box-shadow: 0 0 0 3px rgba(20,20,20,.08);
+    }
+    textarea{min-height:92px; resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+    button{
+      border:none;
+      background: var(--btn);
+      color: var(--btnText);
+      font-weight:800;
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+    }
+    button.secondary{
+      background: rgba(255,255,255,.65);
+      color:var(--ink);
+      border:1px solid rgba(20,20,20,.18);
+      font-weight:800;
+    }
+    button:active{transform: translateY(1px)}
+
+    .small{font-size:12px;color:var(--muted);line-height:1.5}
+    .mono{font-family:var(--mono)}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px;border-radius:999px;
+      background: var(--chip);
+      border:1px solid rgba(20,20,20,.12);
+      color:var(--muted);
+      font-size:12px;
+      font-weight:700;
+    }
+    .linkbox{
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px dashed rgba(20,20,20,.30);
+      background: rgba(0,0,0,.03);
+      color:var(--ink);
+      word-break:break-all;
+      font-size:12px;
+    }
+
+    .invoice{padding:18px 18px 20px}
+    .inv-top{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:14px}
+    .inv-title{font-family: var(--serif);font-size:34px;font-weight:900;letter-spacing:.8px;}
+    .inv-meta{display:grid; gap:6px; font-size:12.5px; color:var(--muted)}
+    .inv-meta b{color:var(--ink)}
+
+    .cols{display:grid; grid-template-columns:1fr; gap:12px;}
+    @media(min-width:720px){ .cols{grid-template-columns:1fr 1fr;} }
+
+    .kv{display:grid; grid-template-columns:130px 1fr; gap:8px 12px; font-size:12.5px}
+    .kv .k{color:var(--muted)}
+    .kv .v{color:var(--ink); font-weight:700}
+
+    .sum{display:flex; justify-content:flex-end; margin-top:14px}
+    .sum .box{
+      min-width:300px;
+      background: rgba(0,0,0,.02);
+      border:1px solid rgba(20,20,20,.14);
+      border-radius:16px;
+      padding:12px 14px;
+    }
+    .sum .line{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}
+    .sum .line strong{color:var(--ink); font-family: var(--serif); letter-spacing:.2px}
+
+    .notes{
+      margin-top:14px;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid rgba(20,20,20,.14);
+      background: rgba(0,0,0,.02);
+      color:var(--muted);
+      font-size:12.8px;
+      line-height:1.65;
+      white-space:pre-wrap;
+    }
+
+    .bankRow{margin-top:14px; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:flex-start;}
+    .bankLeft{flex:1; min-width:260px; color:var(--muted); font-size:12px; line-height:1.7;}
+    .qrBox{width:150px; height:150px; border-radius:14px; border:1px solid rgba(20,20,20,.14); background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+    .qrBox img{width:100%; height:100%; object-fit:contain;}
+    .qrNote{margin-top:6px; font-size:11.5px; color:var(--muted); text-align:center;}
+
+    @media print{
+      body{background:#fff;color:#000}
+      .wrap{max-width:none;margin:0;padding:0}
+      .top{box-shadow:none;border:0;border-radius:0;background:#fff;padding:0 0 12px}
+      .badgeRow{display:none}
+      .card{box-shadow:none;border:0;border-radius:0;background:#fff}
+      .grid{display:block}
+      #adminPanel, #clientToolbar{display:none !important}
+      .invoice{padding:0}
+      .card .hd{display:none}
+      .notes, .sum .box{border:1px solid #ddd;background:#fff;color:#000}
+      .inv-meta, .bankLeft{color:#333}
+      .inv-title{color:#000}
+      .qrNote{color:#333}
+      .qrBox{border:1px solid #ddd}
+      .brand .name{color:#000; font-size:38px}
+      .brandLogo{display:none !important}
+    }
+
+    /* ✅ Client view: full width layout */
+    body.client-mode .grid{
+      grid-template-columns: 1fr !important;
+    }
+    body.client-mode #invoiceCard{
+      max-width: 980px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="brandHeader">
+          <div class="brandLogo" id="brandLogoBox"><img id="brandLogoImg" alt="Logo"></div>
+          <div>
+            <div class="name" id="vBrandName">ANDREJ KNEISL</div>
+            <div class="sub" id="vBrandTagline">Strategic Business Partner | Business Development | International Markets</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="badgeRow">
+        <div class="badge" id="t_badge">Invoice • Template</div>
+        <div class="langSwitch" id="langToggle" title="Switch language">EN / SK</div>
+      </div>
+    </div>
+
+    <div class="card" id="clientToolbar" style="display:none; margin-bottom:14px;">
+      <div class="hd"><h3 id="t_client_toolbar_title">Client — PDF download</h3></div>
+      <div class="bd">
+        <div class="small" id="t_client_toolbar_hint">
+          Open the invoice and click <b>Download PDF</b>. In the print dialog choose <b>Save as PDF</b>.
+        </div>
+        <div class="actions">
+          <button type="button" id="btnClientDownload">Download PDF</button>
+          <button type="button" class="secondary" id="btnClientPrint">Print</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- ADMIN -->
+      <div class="card" id="adminPanel">
+        <div class="hd"><h3 id="t_admin_title">Admin — edit invoice</h3></div>
+        <div class="bd">
+
+          <div class="small" style="margin-bottom:8px;">
+            <span class="pill" id="t_brand_pill">Branding (white-label)</span>
+          </div>
+
+          <div class="row">
+            <div>
+              <label id="t_lbl_brand_name">Brand name (BIG header)</label>
+              <input id="brandName" value="ANDREJ KNEISL" />
+            </div>
+            <div>
+              <label id="t_lbl_brand_tagline">Tagline</label>
+              <input id="brandTagline" value="Strategic Business Partner | Business Development | International Markets" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label id="t_lbl_brand_logo">Logo URL (optional)</label>
+              <input id="brandLogo" placeholder="https://.../logo.png" />
+            </div>
+            <div>
+              <label id="t_lbl_lang_default">Default language</label>
+              <select id="defaultLang">
+                <option value="sk">SK</option>
+                <option value="en">EN</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="height:10px"></div>
+
+          <div class="small" style="margin-bottom:8px;">
+            <span class="pill" id="t_theme_pill">Theme (colors)</span>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Background (page)</label>
+              <input id="themePage" value="#d9d3d3" />
+            </div>
+            <div>
+              <label>Header background</label>
+              <input id="themeHeader" value="#cdc6c6" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Header big text color</label>
+              <input id="themeAccent" value="#ffffff" />
+            </div>
+            <div>
+              <label>Button color</label>
+              <input id="themeBtn" value="#141414" />
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid rgba(20,20,20,.12);margin:14px 0;" />
+
+          <div class="row">
+            <div>
+              <label id="t_lbl_inv">Invoice No.</label>
+              <input id="inv" value="2026-01-Konica" />
+            </div>
+            <div>
+              <label id="t_lbl_currency">Currency</label>
+              <select id="currency">
+                <option>EUR</option>
+                <option>USD</option>
+                <option>GBP</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label id="t_lbl_issue">Issue date</label>
+              <input id="issue" value="2026-02-09" />
+            </div>
+            <div>
+              <label id="t_lbl_service">Service date</label>
+              <input id="serviceDate" value="2026-01-30" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label id="t_lbl_due">Due</label>
+              <input id="due" value="15 dní od doručenia faktúry" />
+            </div>
+            <div>
+              <label id="t_lbl_project">Project name (SERVICE)</label>
+              <input id="projectName" value="Konica Minolta" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label id="t_lbl_amount">Amount</label>
+              <input id="amount" value="150" />
+            </div>
+
+            <div>
+              <label id="t_lbl_qr">Bank QR</label>
+              <input id="qr" placeholder="QR image URL (optional) – or upload below" />
+              <div class="small" style="margin-top:6px;">
+                <label style="display:flex;gap:8px;align-items:center;">
+                  <input type="checkbox" id="qrEnabled" checked style="width:auto;accent-color:#141414;">
+                  <span id="t_qr_enabled">Show QR on invoice</span>
+                </label>
+              </div>
+
+              <div style="margin-top:10px;">
+                <label id="t_lbl_qr_upload">Upload QR (PNG/JPG)</label>
+                <input id="qrUpload" type="file" accept="image/png,image/jpeg,image/webp" />
+                <div class="small" style="margin-top:6px;" id="t_qr_upload_hint">
+                  Upload has priority over the link. If you want to use link again, click “Clear upload”.
+                </div>
+                <div class="actions" style="margin-top:8px;">
+                  <button type="button" class="secondary" id="btnClearQrUpload">Clear upload</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label id="t_lbl_note">Note (template)</label>
+            <textarea id="notes">Nárok na odmenu vznikol na základe dokončeného obchodného cyklu, vrátane kompletne vyplneného CRM, follow-upov a mesačného reportu pre projekt {{PROJECT_NAME}}.</textarea>
+            <div class="small" style="margin-top:6px;" id="t_note_tip">
+              Tip: použi <span class="mono">{{PROJECT_NAME}}</span> ako placeholder.
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid rgba(20,20,20,.12);margin:14px 0;" />
+
+          <!-- SUPPLIER -->
+          <div class="small" style="margin-bottom:8px;">
+            <span class="pill" id="t_supplier_pill">Supplier (Dodávateľ)</span>
+          </div>
+
+          <div class="row">
+            <div>
+              <label id="t_lbl_supplier_name">Supplier — Name</label>
+              <input id="supplierName" value="Andrej Kneisl" />
+            </div>
+            <div>
+              <label id="t_lbl_supplier_email">Supplier — Email</label>
+              <input id="supplierEmail" value="Kneisl.Andrej@icloud.com" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label id="t_lbl_supplier_address">Supplier — Address</label>
+              <input id="supplierAddress" value="Plankova 17/1, 962 61 Babina, Slovensko" />
+            </div>
+            <div>
+              <label id="t_lbl_supplier_tax">Supplier — ID / Tax</label>
+              <input id="supplierTax" value="IČO: 42196353, DIČ: 1082122481" />
+            </div>
+          </div>
+
+          <div>
+            <label id="t_lbl_supplier_vatnote">Supplier — VAT note</label>
+            <input id="supplierVatNote" value="Nie som platca DPH" />
+          </div>
+
+          <hr style="border:none;border-top:1px solid rgba(20,20,20,.12);margin:14px 0;" />
+
+          <!-- BUYER -->
+          <div class="small" style="margin-bottom:8px;">
+            <span class="pill" id="t_buyer_pill">Client (Odberateľ)</span>
+          </div>
+
+          <div class="row">
+            <div>
+              <label id="t_lbl_buyer_type">Buyer type</label>
+              <select id="buyerType">
+                <option value="company">Company / Firma</option>
+                <option value="individual">Individual / Fyzická osoba</option>
+              </select>
+            </div>
+            <div>
+              <label id="t_lbl_buyer_display">Company / Full name</label>
+              <input id="buyerDisplay" value="Deal machine s. r. o." />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label id="t_lbl_buyer_address">Buyer address</label>
+              <input id="buyerAddress" value="Hlboká cesta 1418/42, 010 01 Žilina" />
+            </div>
+            <div>
+              <label id="t_lbl_buyer_tax">Company ID / Tax</label>
+              <input id="buyerTax" value="IČO: 55209971, DIČ: 2121899901" />
+            </div>
+          </div>
+
+          <div>
+            <label id="t_lbl_buyer_vat">VAT (optional)</label>
+            <input id="buyerVat" value="SK2121899901" />
+          </div>
+
+          <div style="height:10px"></div>
+
+          <div class="small" style="margin-bottom:8px;">
+            <span class="pill" id="t_contact_pill">Contact person (Kontaktná osoba)</span>
+          </div>
+
+          <div class="row">
+            <div>
+              <label id="t_lbl_contact_name">Contact name</label>
+              <input id="contactName" placeholder="Optional" />
+            </div>
+            <div>
+              <label id="t_lbl_contact_email">Contact email</label>
+              <input id="contactEmail" placeholder="Optional" />
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid rgba(20,20,20,.12);margin:14px 0;" />
+
+          <!-- BANK -->
+          <div class="small" style="margin-bottom:8px;">
+            <span class="pill" id="t_bank_pill">Bank</span>
+          </div>
+
+          <div class="row">
+            <div>
+              <label id="t_lbl_bank_name">Bank — Name</label>
+              <input id="bankName" value="N26 Business Bank" />
+            </div>
+            <div>
+              <label>BIC</label>
+              <input id="bic" value="NTSBDEB1XXX" />
+            </div>
+          </div>
+
+          <div>
+            <label>IBAN</label>
+            <input id="iban" value="DE91100110012852212948" />
+          </div>
+
+          <div class="actions">
+            <button type="button" id="btnUpdate">Update preview</button>
+            <button type="button" class="secondary" id="btnGenLink">Generate client link</button>
+            <button type="button" class="secondary" id="btnEmail">Copy + Email client</button>
+            <button type="button" class="secondary" id="btnPrint">Print / Save PDF</button>
+          </div>
+
+          <!-- ✅ SHORTEN A: do not show long link, only copy + status -->
+          <div class="small" style="margin-top:10px;" id="t_client_link_lbl">Client link (read-only):</div>
+
+          <div class="actions" style="margin-top:8px;">
+            <button type="button" class="secondary" id="btnCopyClientLink">Copy client link</button>
+          </div>
+
+          <div class="small" style="margin-top:8px;" id="clientLinkStatus">—</div>
+
+          <!-- full link stored here but hidden -->
+          <div class="linkbox" id="clientLink" style="display:none;">—</div>
+
+          <div class="small" style="margin-top:10px;" id="t_client_link_hint">
+            Pošli klientovi link. Klient klikne <b>Stiahnuť PDF</b> → <b>Uložiť ako PDF</b>.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PREVIEW -->
+      <div class="card" id="invoiceCard">
+        <div class="hd"><h3 id="t_preview_title">Preview (client sees this)</h3></div>
+        <div class="invoice" id="invoiceView">
+          <div class="inv-top">
+            <div>
+              <div class="inv-title" id="t_invoice_title">Invoice</div>
+              <div class="small"><span id="vSupplierEmailTop">—</span> · <span id="vBankNameTop">—</span></div>
+            </div>
+            <div class="inv-meta">
+              <div><span id="t_meta_inv">Invoice No.:</span> <b id="vInv">—</b></div>
+              <div><span id="t_meta_issue">Issue date:</span> <b id="vIssue">—</b></div>
+              <div><span id="t_meta_service">Service date:</span> <b id="vServiceDate">—</b></div>
+              <div><span id="t_meta_due">Due:</span> <b id="vDue">—</b></div>
+            </div>
+          </div>
+
+          <div class="cols">
+            <div class="card" style="box-shadow:none;">
+              <div class="hd"><h3 id="t_supplier_hdr">Supplier</h3></div>
+              <div class="bd">
+                <div class="kv">
+                  <div class="k" id="t_k_name">Name</div><div class="v" id="vSupplierName">—</div>
+                  <div class="k" id="t_k_address">Address</div><div class="v" id="vSupplierAddress">—</div>
+                  <div class="k" id="t_k_tax">ID / Tax</div><div class="v" id="vSupplierTax">—</div>
+                  <div class="k">Email</div><div class="v" id="vSupplierEmail">—</div>
+                  <div class="k" id="t_k_vat">VAT</div><div class="v" id="vSupplierVatNote">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="box-shadow:none;">
+              <div class="hd"><h3 id="t_buyer_hdr">Client</h3></div>
+              <div class="bd">
+                <div class="kv">
+                  <div class="k" id="t_k_buyer">Company / Name</div><div class="v" id="vBuyerDisplay">—</div>
+                  <div class="k" id="t_k_buyer_addr">Address</div><div class="v" id="vBuyerAddress">—</div>
+                  <div class="k" id="t_k_buyer_tax">ID / Tax</div><div class="v" id="vBuyerTax">—</div>
+                  <div class="k" id="t_k_buyer_vat">VAT</div><div class="v" id="vBuyerVat">—</div>
+                  <div class="k" id="t_k_contact">Contact</div><div class="v" id="vContact">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="box-shadow:none;margin-top:12px;">
+            <div class="hd"><h3 id="t_service_hdr">Service</h3></div>
+            <div class="bd">
+              <div style="font-weight:900; font-size:14px;" id="vServiceTitle">—</div>
+              <div class="small"><span id="t_ref">Reference:</span> <span class="mono" id="vRef">—</span></div>
+            </div>
+          </div>
+
+          <div class="sum">
+            <div class="box">
+              <div class="line"><span id="t_amount_lbl">Amount</span><strong><span id="vAmount">—</span> <span id="vCur">—</span></strong></div>
+              <div class="line" style="margin-top:6px;"><span id="t_total_lbl">Total</span><strong><span id="vAmount2">—</span> <span id="vCur2">—</span></strong></div>
+            </div>
+          </div>
+
+          <div class="notes" id="vNotes">—</div>
+
+          <div class="bankRow">
+            <div class="bankLeft">
+              <div><strong><span id="t_bank_lbl">Bank</span>:</strong> <span id="vBankName">—</span></div>
+              <div><strong>IBAN:</strong> <span id="vIban">—</span></div>
+              <div><strong>BIC:</strong> <span id="vBic">—</span></div>
+              <div class="small" id="t_qr_hint" style="margin-top:8px;">Scan to pay.</div>
+            </div>
+            <div id="qrWrap">
+              <div class="qrBox">
+                <img id="qrImg" alt="QR code">
+              </div>
+              <div class="qrNote" id="t_qr_note">Scan to pay</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  const $ = (id)=>document.getElementById(id);
+  const setText = (id, txt)=>{ const el=$(id); if(el) el.textContent = (txt ?? "").toString(); };
+  const setHtml = (id, html)=>{ const el=$(id); if(el) el.innerHTML = html; };
+
+  // ✅ for "Shorten A" UX (we hide long link but keep it copied)
+  let lastClientLink = "";
+
+  let qrUploadedDataUrl = "";
+  function readQrUploadToDataUrl(file){
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ""));
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function buildServiceTitle(projectName){
+    const p = (projectName || "").trim();
+    return p || "";
+  }
+
+  function hydrateNote(template, projectName){
+    const t = (template || "").toString();
+    return t.replaceAll("{{PROJECT_NAME}}", projectName || "—");
+  }
+
+  function setBrand(data){
+    const name = (data.brandName || "").trim();
+    const tagline = (data.brandTagline || "").trim();
+    setText("vBrandName", name || "INVOICE");
+    setText("vBrandTagline", tagline || "");
+
+    const logoUrl = (data.brandLogo || "").trim();
+    const box = $("brandLogoBox");
+    const img = $("brandLogoImg");
+    if(logoUrl){
+      if(box) box.style.display = "block";
+      if(img) img.src = logoUrl;
+    } else {
+      if(box) box.style.display = "none";
+      if(img) img.removeAttribute("src");
+    }
+  }
+
+  function setTheme(data){
+    const root = document.documentElement.style;
+    if(data.themePage)   root.setProperty("--page", data.themePage);
+    if(data.themeHeader) root.setProperty("--page2", data.themeHeader);
+    if(data.themeAccent) root.setProperty("--accent", data.themeAccent);
+    if(data.themeBtn)    root.setProperty("--btn", data.themeBtn);
+  }
+
+  function setQR(url, enabled, qrDataUrl){
+    const wrap = $("qrWrap");
+    const img = $("qrImg");
+
+    if(!enabled){
+      if(wrap) wrap.style.display = "none";
+      return;
+    }
+    const dataUrl = (qrDataUrl || "").trim();
+    const linkUrl = (url || "").trim();
+    const finalSrc = dataUrl || linkUrl;
+
+    if(!finalSrc){
+      if(wrap) wrap.style.display = "none";
+      return;
+    }
+    if(wrap) wrap.style.display = "block";
+    if(img) img.src = finalSrc;
+  }
+
+  function updateBuyerLabels(){
+    const type = ($("buyerType")?.value || "company");
+    const isInd = type === "individual";
+
+    setText("t_lbl_buyer_display", isInd ? (currentLang==="en" ? "Full name" : "Meno a priezvisko") : (currentLang==="en" ? "Company name" : "Názov firmy"));
+    setText("t_lbl_buyer_tax", isInd ? (currentLang==="en" ? "ID / Tax (optional)" : "Rodné/IČO/DIČ (voliteľné)") : (currentLang==="en" ? "Company ID / Tax" : "IČO / DIČ"));
+  }
+
+  function readForm(){
+    const g = (id)=>$(id)?.value?.trim() || "";
+    const projectName = g("projectName") || "";
+
+    return {
+      brandName: g("brandName"),
+      brandTagline: g("brandTagline"),
+      brandLogo: g("brandLogo"),
+      defaultLang: g("defaultLang") || "sk",
+
+      themePage: g("themePage"),
+      themeHeader: g("themeHeader"),
+      themeAccent: g("themeAccent"),
+      themeBtn: g("themeBtn"),
+
+      inv: g("inv"),
+      issue: g("issue"),
+      serviceDate: g("serviceDate"),
+      due: g("due"),
+      projectName,
+
+      amount: g("amount"),
+      currency: g("currency") || "EUR",
+
+      notesTemplate: g("notes"),
+      notes: hydrateNote(g("notes"), projectName),
+      serviceTitle: buildServiceTitle(projectName),
+
+      supplierName: g("supplierName"),
+      supplierEmail: g("supplierEmail"),
+      supplierAddress: g("supplierAddress"),
+      supplierTax: g("supplierTax"),
+      supplierVatNote: g("supplierVatNote"),
+
+      buyerType: g("buyerType"),
+      buyerDisplay: g("buyerDisplay"),
+      buyerAddress: g("buyerAddress"),
+      buyerTax: g("buyerTax"),
+      buyerVat: g("buyerVat"),
+
+      contactName: g("contactName"),
+      contactEmail: g("contactEmail"),
+
+      bankName: g("bankName"),
+      iban: g("iban"),
+      bic: g("bic"),
+
+      qr: g("qr"),
+      qrEnabled: $("qrEnabled") ? $("qrEnabled").checked : true,
+      qrDataUrl: qrUploadedDataUrl
+    };
+  }
+
+  function applyView(data){
+    setTheme(data);
+    setBrand(data);
+
+    setText("vInv", data.inv);
+    setText("vIssue", data.issue);
+    setText("vServiceDate", data.serviceDate);
+    setText("vDue", data.due);
+
+    setText("vServiceTitle", data.serviceTitle || "");
+    setText("vAmount", data.amount);
+    setText("vAmount2", data.amount);
+    setText("vCur", data.currency);
+    setText("vCur2", data.currency);
+    setText("vNotes", data.notes);
+
+    setText("vSupplierEmailTop", data.supplierEmail || "");
+    setText("vBankNameTop", data.bankName || "");
+
+    setText("vSupplierName", data.supplierName || "");
+    setText("vSupplierEmail", data.supplierEmail || "");
+    setText("vSupplierAddress", data.supplierAddress || "");
+    setText("vSupplierTax", data.supplierTax || "");
+    setText("vSupplierVatNote", data.supplierVatNote || "");
+
+    setText("vBuyerDisplay", data.buyerDisplay || "");
+    setText("vBuyerAddress", data.buyerAddress || "");
+    setText("vBuyerTax", data.buyerTax || "");
+    setText("vBuyerVat", data.buyerVat ? data.buyerVat : "—");
+
+    const contact = [data.contactName, data.contactEmail].filter(Boolean).join(" • ");
+    setText("vContact", contact || "—");
+
+    setText("vBankName", data.bankName || "");
+    setText("vIban", data.iban || "");
+    setText("vBic", data.bic || "");
+    setText("vRef", data.inv || "");
+
+    setQR(data.qr, data.qrEnabled, data.qrDataUrl);
+  }
+
+  function applyToPreview(){
+    applyView(readForm());
+  }
+
+  function fillFromQuery(){
+    const p = new URLSearchParams(location.search);
+    const map = {
+      brandName:"brandName", brandTagline:"brandTagline", brandLogo:"brandLogo",
+      themePage:"themePage", themeHeader:"themeHeader", themeAccent:"themeAccent", themeBtn:"themeBtn",
+      inv:"inv", issue:"issue", serviceDate:"serviceDate", due:"due", projectName:"projectName", amount:"amount", currency:"currency", notes:"notes",
+      supplierName:"supplierName", supplierEmail:"supplierEmail", supplierAddress:"supplierAddress", supplierTax:"supplierTax", supplierVatNote:"supplierVatNote",
+      buyerType:"buyerType", buyerDisplay:"buyerDisplay", buyerAddress:"buyerAddress", buyerTax:"buyerTax", buyerVat:"buyerVat",
+      contactName:"contactName", contactEmail:"contactEmail",
+      bankName:"bankName", iban:"iban", bic:"bic",
+      qr:"qr"
+    };
+    Object.entries(map).forEach(([k,id])=>{
+      const v = p.get(k);
+      if(v && $(id)) $(id).value = v;
+    });
+
+    const qrEnabled = p.get("qrEnabled");
+    if(qrEnabled !== null && $("qrEnabled")){
+      $("qrEnabled").checked = (qrEnabled === "1" || qrEnabled === "true");
+    }
+    const qd = p.get("qrDataUrl");
+    if(qd) qrUploadedDataUrl = qd;
+  }
+
+  function hideAdminIfClientView(){
+    const p = new URLSearchParams(location.search);
+    const isClient = p.get("mode") === "client";
+    const admin = $("adminPanel");
+    const toolbar = $("clientToolbar");
+    const langToggle = $("langToggle");
+
+    if(isClient){
+      document.body.classList.add("client-mode");
+      if(admin) admin.style.display = "none";
+      if(toolbar) toolbar.style.display = "block";
+      if(langToggle) langToggle.style.display = "none";
+    } else {
+      document.body.classList.remove("client-mode");
+      if(toolbar) toolbar.style.display = "none";
+      if(langToggle) langToggle.style.display = "inline-block";
+    }
+  }
+
+  const I18N = {
+    sk: {
+      badge:"Faktúra • Šablóna",
+      clientToolbarTitle:"Klient — stiahnuť PDF",
+      clientToolbarHint:"Otvorte faktúru a kliknite <b>Stiahnuť PDF</b>. V okne tlače vyberte <b>Uložiť ako PDF</b>.",
+      btnDownload:"Stiahnuť PDF", btnPrint:"Tlačiť",
+      adminTitle:"Admin — úprava faktúry",
+      brandPill:"Branding (white-label)", themePill:"Theme (colors)",
+      supplierPill:"Dodávateľ", buyerPill:"Odberateľ", contactPill:"Kontaktná osoba", bankPill:"Banka",
+      previewTitle:"Náhľad (takto to vidí klient)", invoiceTitle:"Faktúra",
+      metaInv:"Faktúra č.:", metaIssue:"Dátum vystavenia:", metaService:"Dátum dodania:", metaDue:"Splatnosť:",
+      supplierHdr:"Dodávateľ", buyerHdr:"Odberateľ",
+      kName:"Meno", kAddress:"Adresa", kTax:"IČO / DIČ", kVat:"DPH",
+      kBuyer:"Firma / Meno", kBuyerAddr:"Adresa", kBuyerTax:"IČO / DIČ", kBuyerVat:"IČ DPH", kContact:"Kontakt",
+      serviceHdr:"Služba", ref:"Referencia:",
+      amountLbl:"Suma", totalLbl:"Spolu", bankLbl:"Banka",
+      qrHint:"Scan na platbu.", qrNote:"Scan na platbu",
+      qrEnabled:"Zobraziť QR na faktúre",
+      qrUpload:"Upload QR (PNG/JPG)",
+      qrUploadHint:"Upload má prednosť pred linkom. Ak chceš späť link, klikni “Clear upload”.",
+      clearUpload:"Vymazať upload",
+      btnUpdate:"Aktualizovať náhľad", btnGen:"Vygenerovať link", btnEmail:"Kopírovať + e-mail", btnSave:"Tlač / Uložiť PDF",
+      lblBuyerType:"Typ odberateľa", lblBuyerDisplay:"Názov firmy / Meno", lblBuyerAddress:"Adresa", lblBuyerTax:"IČO / DIČ", lblBuyerVat:"IČ DPH (voliteľné)",
+      lblContactName:"Meno kontaktnej osoby", lblContactEmail:"E-mail kontaktnej osoby"
+    },
+    en: {
+      badge:"Invoice • Template",
+      clientToolbarTitle:"Client — PDF download",
+      clientToolbarHint:"Open the invoice and click <b>Download PDF</b>. In the print dialog choose <b>Save as PDF</b>.",
+      btnDownload:"Download PDF", btnPrint:"Print",
+      adminTitle:"Admin — edit invoice",
+      brandPill:"Branding (white-label)", themePill:"Theme (colors)",
+      supplierPill:"Supplier", buyerPill:"Client", contactPill:"Contact person", bankPill:"Bank",
+      previewTitle:"Preview (client sees this)", invoiceTitle:"Invoice",
+      metaInv:"Invoice No.:", metaIssue:"Issue date:", metaService:"Service date:", metaDue:"Due:",
+      supplierHdr:"Supplier", buyerHdr:"Client",
+      kName:"Name", kAddress:"Address", kTax:"ID / Tax", kVat:"VAT",
+      kBuyer:"Company / Name", kBuyerAddr:"Address", kBuyerTax:"ID / Tax", kBuyerVat:"VAT", kContact:"Contact",
+      serviceHdr:"Service", ref:"Reference:",
+      amountLbl:"Amount", totalLbl:"Total", bankLbl:"Bank",
+      qrHint:"Scan to pay.", qrNote:"Scan to pay",
+      qrEnabled:"Show QR on invoice",
+      qrUpload:"Upload QR (PNG/JPG)",
+      qrUploadHint:"Upload has priority over the link. If you want to use link again, click “Clear upload”.",
+      clearUpload:"Clear upload",
+      btnUpdate:"Update preview", btnGen:"Generate client link", btnEmail:"Copy + Email client", btnSave:"Print / Save PDF",
+      lblBuyerType:"Buyer type", lblBuyerDisplay:"Company / Full name", lblBuyerAddress:"Address", lblBuyerTax:"ID / Tax", lblBuyerVat:"VAT (optional)",
+      lblContactName:"Contact name", lblContactEmail:"Contact email"
+    }
+  };
+
+  let currentLang = "sk";
+  function applyLang(lang){
+    currentLang = (lang === "en") ? "en" : "sk";
+    localStorage.setItem("wl_invoice_lang", currentLang);
+    document.documentElement.lang = currentLang;
+    const t = I18N[currentLang];
+
+    setText("t_badge", t.badge);
+    setText("t_client_toolbar_title", t.clientToolbarTitle);
+    setHtml("t_client_toolbar_hint", t.clientToolbarHint);
+    $("btnClientDownload").textContent = t.btnDownload;
+    $("btnClientPrint").textContent = t.btnPrint;
+
+    setText("t_admin_title", t.adminTitle);
+    setText("t_brand_pill", t.brandPill);
+    setText("t_theme_pill", t.themePill);
+
+    setText("t_supplier_pill", t.supplierPill);
+    setText("t_buyer_pill", t.buyerPill);
+    setText("t_contact_pill", t.contactPill);
+    setText("t_bank_pill", t.bankPill);
+
+    setText("t_preview_title", t.previewTitle);
+    setText("t_invoice_title", t.invoiceTitle);
+    setText("t_meta_inv", t.metaInv);
+    setText("t_meta_issue", t.metaIssue);
+    setText("t_meta_service", t.metaService);
+    setText("t_meta_due", t.metaDue);
+
+    setText("t_supplier_hdr", t.supplierHdr);
+    setText("t_buyer_hdr", t.buyerHdr);
+
+    setText("t_k_name", t.kName);
+    setText("t_k_address", t.kAddress);
+    setText("t_k_tax", t.kTax);
+    setText("t_k_vat", t.kVat);
+
+    setText("t_k_buyer", t.kBuyer);
+    setText("t_k_buyer_addr", t.kBuyerAddr);
+    setText("t_k_buyer_tax", t.kBuyerTax);
+    setText("t_k_buyer_vat", t.kBuyerVat);
+    setText("t_k_contact", t.kContact);
+
+    setText("t_service_hdr", t.serviceHdr);
+    setText("t_ref", t.ref);
+
+    setText("t_amount_lbl", t.amountLbl);
+    setText("t_total_lbl", t.totalLbl);
+    setText("t_bank_lbl", t.bankLbl);
+    setText("t_qr_hint", t.qrHint);
+    setText("t_qr_note", t.qrNote);
+    setText("t_qr_enabled", t.qrEnabled);
+
+    setText("t_lbl_qr_upload", t.qrUpload);
+    setText("t_qr_upload_hint", t.qrUploadHint);
+    $("btnClearQrUpload").textContent = t.clearUpload;
+
+    setText("t_lbl_buyer_type", t.lblBuyerType);
+    setText("t_lbl_buyer_display", t.lblBuyerDisplay);
+    setText("t_lbl_buyer_address", t.lblBuyerAddress);
+    setText("t_lbl_buyer_tax", t.lblBuyerTax);
+    setText("t_lbl_buyer_vat", t.lblBuyerVat);
+    setText("t_lbl_contact_name", t.lblContactName);
+    setText("t_lbl_contact_email", t.lblContactEmail);
+
+    $("btnUpdate").textContent = t.btnUpdate;
+    $("btnGenLink").textContent = t.btnGen;
+    $("btnEmail").textContent = t.btnEmail;
+    $("btnPrint").textContent = t.btnSave;
+
+    updateBuyerLabels();
+  }
+
+  function getInitialLang(){
+    const p = new URLSearchParams(location.search);
+    const q = (p.get("lang") || "").toLowerCase();
+    if(q === "en" || q === "sk") return q;
+
+    const saved = (localStorage.getItem("wl_invoice_lang") || "").toLowerCase();
+    if(saved === "en" || saved === "sk") return saved;
+
+    const dl = ($("defaultLang")?.value || "").toLowerCase();
+    if(dl === "en" || dl === "sk") return dl;
+
+    return "sk";
+  }
+
+  function generateClientLink(){
+    const data = readForm();
+    const p = new URLSearchParams();
+    p.set("mode","client");
+    p.set("lang", currentLang);
+
+    const passthrough = [
+      "brandName","brandTagline","brandLogo",
+      "themePage","themeHeader","themeAccent","themeBtn",
+      "inv","issue","serviceDate","due","projectName","amount","currency",
+      "supplierName","supplierEmail","supplierAddress","supplierTax","supplierVatNote",
+      "buyerType","buyerDisplay","buyerAddress","buyerTax","buyerVat",
+      "contactName","contactEmail",
+      "bankName","iban","bic"
+    ];
+    passthrough.forEach(k => p.set(k, data[k] || ""));
+
+    p.set("notes", $("notes")?.value || "");
+    p.set("qrEnabled", data.qrEnabled ? "1" : "0");
+
+    if(data.qrDataUrl){
+      p.set("qrDataUrl", data.qrDataUrl);
+    } else if(data.qr){
+      p.set("qr", data.qr);
+    }
+
+    const url = location.origin + location.pathname + "?" + p.toString();
+
+    // store but hide
+    lastClientLink = url;
+    const box = $("clientLink");
+    if(box) box.textContent = url;
+
+    // copy + status
+    const status = $("clientLinkStatus");
+    try{
+      navigator.clipboard?.writeText(url);
+      if(status) status.textContent = "Link skopírovaný ✅";
+    }catch(e){
+      if(status) status.textContent = "Link pripravený ✅ (clipboard error)";
+      alert(url);
+    }
+
+    return url;
+  }
+
+  function copyAndOpenEmail(){
+    const url = generateClientLink();
+    const subject = encodeURIComponent((currentLang === "en" ? "Invoice " : "Faktúra ") + ($("inv")?.value || ""));
+    const body = currentLang === "en"
+      ? `Hello,\n\nHere is your invoice link (read-only):\n${url}\n\nHow to download PDF:\n1) Open the link\n2) Click “Download PDF”\n3) Choose “Save as PDF”`
+      : `Dobrý deň,\n\ntu je link na faktúru (len na zobrazenie):\n${url}\n\nAko stiahnuť PDF:\n1) Otvorte link\n2) Kliknite “Stiahnuť PDF”\n3) Vyberte “Uložiť ako PDF”`;
+    window.location.href = `mailto:?subject=${subject}&body=${encodeURIComponent(body)}`;
+  }
+
+  function bindLiveUpdates(){
+    const ids = [
+      "brandName","brandTagline","brandLogo","defaultLang",
+      "themePage","themeHeader","themeAccent","themeBtn",
+      "inv","currency","issue","serviceDate","due","projectName","amount","notes",
+      "supplierName","supplierEmail","supplierAddress","supplierTax","supplierVatNote",
+      "buyerType","buyerDisplay","buyerAddress","buyerTax","buyerVat",
+      "contactName","contactEmail",
+      "bankName","iban","bic",
+      "qr"
+    ];
+    ids.forEach(id=>{
+      const el = $(id);
+      if(!el) return;
+      el.addEventListener("input", applyToPreview);
+      el.addEventListener("change", applyToPreview);
+    });
+
+    const chk = $("qrEnabled");
+    if(chk) chk.addEventListener("change", applyToPreview);
+
+    const up = $("qrUpload");
+    if(up){
+      up.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if(!file) return;
+        qrUploadedDataUrl = await readQrUploadToDataUrl(file);
+        applyToPreview();
+      });
+    }
+
+    const clearBtn = $("btnClearQrUpload");
+    if(clearBtn){
+      clearBtn.addEventListener("click", () => {
+        qrUploadedDataUrl = "";
+        const upEl = $("qrUpload");
+        if(upEl) upEl.value = "";
+        applyToPreview();
+      });
+    }
+
+    const buyerType = $("buyerType");
+    if(buyerType){
+      buyerType.addEventListener("change", () => {
+        updateBuyerLabels();
+        applyToPreview();
+      });
+    }
+
+    // ✅ Copy link button (no long link shown)
+    const copyBtn = $("btnCopyClientLink");
+    if(copyBtn){
+      copyBtn.addEventListener("click", async () => {
+        if(!lastClientLink){
+          generateClientLink();
+          return;
+        }
+        const status = $("clientLinkStatus");
+        try{
+          await navigator.clipboard.writeText(lastClientLink);
+          if(status) status.textContent = "Link skopírovaný ✅";
+        }catch(e){
+          if(status) status.textContent = "Clipboard error – link zobrazený v okne";
+          alert(lastClientLink);
+        }
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    applyLang(getInitialLang());
+    $("langToggle")?.addEventListener("click", () => applyLang(currentLang === "en" ? "sk" : "en"));
+
+    hideAdminIfClientView();
+    fillFromQuery();
+    bindLiveUpdates();
+    applyToPreview();
+
+    const on = (id, fn) => { const el=$(id); if(el) el.addEventListener("click", fn); };
+    on("btnUpdate", applyToPreview);
+    on("btnGenLink", generateClientLink);
+    on("btnEmail", copyAndOpenEmail);
+    on("btnPrint", ()=>window.print());
+    on("btnClientDownload", ()=>window.print());
+    on("btnClientPrint", ()=>window.print());
+  });
+</script>
+</body>
+</html>
